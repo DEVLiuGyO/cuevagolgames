@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaCuevaDelGol ⚽ — Sala</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+  <style>
+    .layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+    .side-col { position: sticky; top: 16px; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-col { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" style="max-width: 1200px;">
+    <header class="topbar">
+      <div class="logo" style="font-size:1.5rem;"><span class="ball">⚽</span> LaCuevaDelGol</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="state-chip" id="code-chip">SALA —</span>
+        <button class="btn btn-ghost btn-sm" id="leave-btn">🚪 Salir</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main>
+        <!-- ============ LOBBY ============ -->
+        <section id="view-lobby" class="card hidden">
+          <h2>🏟️ Sala de espera</h2>
+          <p class="muted" style="margin-bottom:10px;">Pasá este código a tus amigos para que se unan:</p>
+          <div class="room-code" id="lobby-code">----</div>
+          <div class="btn-row mt-12">
+            <button class="btn btn-gold" id="copy-btn">📋 Copiar código</button>
+          </div>
+
+          <div id="lobby-settings" class="mt-18"></div>
+
+          <h3 class="mt-18">Jugadores (<span id="lobby-count">0</span>/4)</h3>
+          <div class="players-grid" id="lobby-players"></div>
+
+          <div class="mt-18 center">
+            <button class="btn btn-gold btn-big" id="start-btn" disabled>🚀 Comenzar partida</button>
+            <p class="muted mt-12" id="start-hint">Se necesitan al menos 2 jugadores.</p>
+          </div>
+        </section>
+
+        <!-- ============ PLAYING ============ -->
+        <section id="view-playing" class="card hidden">
+          <div class="flex-between">
+            <span class="state-chip">📌 Ronda <span id="q-round">1</span> de <span id="q-total">10</span></span>
+            <span class="state-chip" id="q-answered-chip">0/4 respondieron</span>
+          </div>
+
+          <div id="q-event" class="event-banner hidden"></div>
+
+          <div class="question-box mt-12">
+            <div class="question-text" id="q-text"></div>
+            <div class="hint-chip hidden" id="q-hint"></div>
+          </div>
+
+          <div class="timer-wrap">
+            <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+            <div class="timer-num" id="timer-num">30</div>
+          </div>
+
+          <button class="bet-btn hidden" id="bet-btn">🎰 Apostar doble (Todo o Nada)</button>
+
+          <div id="answer-area" class="answer-row">
+            <input class="input big" id="answer-input" type="number" min="0" inputmode="numeric" placeholder="Tu número…" autocomplete="off" />
+            <button class="btn btn-gold" id="answer-btn">⚽ Enviar</button>
+          </div>
+
+          <div id="answered-msg" class="center mt-18 hidden">
+            <div style="font-size:2rem;">🙌</div>
+            <p class="muted">¡Respuesta enviada! Esperando a los demás…</p>
+          </div>
+        </section>
+
+        <!-- ============ REVEAL ============ -->
+        <section id="view-reveal" class="card hidden">
+          <h2>🏁 Ronda <span id="r-round">1</span> — Resultado</h2>
+          <div class="reveal-answer">
+            <div class="ra-label">La respuesta correcta era</div>
+            <div class="ra-value pop" id="r-answer"></div>
+          </div>
+          <div id="r-rows"></div>
+          <div class="mt-18 center">
+            <button class="btn btn-gold btn-big hidden" id="next-btn">➡️ Siguiente ronda</button>
+            <p class="muted hidden" id="waiting-next">Esperando al anfitrión…</p>
+          </div>
+        </section>
+
+        <!-- ============ FINISHED ============ -->
+        <section id="view-finished" class="card hidden">
+          <h2 class="center">🏆 ¡Fin del partido!</h2>
+          <div id="champion" class="center mt-12"></div>
+          <div class="podium" id="podium"></div>
+          <div class="mt-18 center">
+            <button class="btn btn-gold btn-big hidden" id="again-btn">🔄 Jugar de nuevo</button>
+            <p class="muted hidden" id="waiting-again">Esperando al anfitrión…</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- ============ MARCADOR ============ -->
+      <aside class="side-col card">
+        <h2>📊 Marcador</h2>
+        <table class="scoreboard" id="scoreboard"></table>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>
