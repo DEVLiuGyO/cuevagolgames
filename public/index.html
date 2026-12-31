@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaCuevaDelGol ⚽</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+</head>
+<body>
+  <div class="wrap" style="max-width: 980px;">
+    <header class="topbar" style="justify-content: center; text-align: center; flex-direction: column;">
+      <div class="logo"><span class="ball">⚽</span> LaCuevaDelGol</div>
+      <div style="color:#dff3e4; font-weight:700; margin-top:6px;">
+        La trivia futbolera de aproximación · hasta 4 jugadores · ¡el que más se acerca, gana! 🏆
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Crear sala -->
+      <section class="card">
+        <h2>🏟️ Crear sala</h2>
+        <p class="muted" style="margin-bottom:16px;">Armá la partida, elegí la dificultad y compartí el código con tus amigos.</p>
+
+        <div class="field">
+          <label>Tu apodo</label>
+          <input class="input" id="create-name" placeholder="Ej: El Comandante" maxlength="20" />
+        </div>
+        <div class="field">
+          <label>Elegí tu emoji</label>
+          <div class="avatar-grid" id="create-avatars"></div>
+        </div>
+        <div class="field">
+          <label>Dificultad</label>
+          <select class="select" id="create-difficulty">
+            <option value="aficionado">🎒 Aficionado — fácil y conocido</option>
+            <option value="profesional" selected>🔥 Profesional — para fanáticos</option>
+            <option value="leyenda">👑 Leyenda — solo memoriosos</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="field">
+            <label>Rondas</label>
+            <select class="select" id="create-rounds">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Segundos por pregunta</label>
+            <select class="select" id="create-seconds">
+              <option value="20">20</option>
+              <option value="30" selected>30</option>
+              <option value="45">45</option>
+              <option value="60">60</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="display:flex; align-items:center; gap:10px;">
+          <input type="checkbox" id="create-events" checked style="width:20px;height:20px;" />
+          <label for="create-events" style="margin:0;">Activar eventos sorpresa ⚡🎰</label>
+        </div>
+        <div class="field">
+          <label>Evento cada X rondas</label>
+          <select class="select" id="create-eventEvery">
+            <option value="2">Cada 2 rondas</option>
+            <option value="3" selected>Cada 3 rondas</option>
+            <option value="4">Cada 4 rondas</option>
+            <option value="5">Cada 5 rondas</option>
+          </select>
+        </div>
+        <button class="btn btn-gold btn-big" id="create-btn">⚽ Crear sala</button>
+      </section>
+
+      <!-- Unirse -->
+      <section class="card">
+        <h2>🎟️ Unirse a una sala</h2>
+        <p class="muted" style="margin-bottom:16px;">Ingresá el código que te pasó el anfitrión.</p>
+
+        <div class="field">
+          <label>Código de sala</label>
+          <input class="input" id="join-code" placeholder="Ej: GOL7" maxlength="4" style="text-transform:uppercase; letter-spacing:6px; text-align:center; font-weight:800; font-size:1.6rem;" />
+        </div>
+        <div class="field">
+          <label>Tu apodo</label>
+          <input class="input" id="join-name" placeholder="Ej: El Mago" maxlength="20" />
+        </div>
+        <div class="field">
+          <label>Elegí tu emoji</label>
+          <div class="avatar-grid" id="join-avatars"></div>
+        </div>
+        <button class="btn btn-big" id="join-btn">🎟️ Unirse</button>
+      </section>
+    </div>
+
+    <div class="card center mt-18" style="margin-top:18px;">
+      <h3 style="color:var(--green-2);">📋 ¿Cómo se juega?</h3>
+      <p class="muted" style="line-height:1.6; max-width:640px; margin:0 auto;">
+        Se hace una pregunta con <b>respuesta numérica</b> (ej: ¿cuántas Libertadores tiene Independiente?).
+        Cada jugador escribe su número. El que <b>más se acerca</b> gana <b>+1 punto</b> y si
+        <b>acierta exacto</b> gana <b>+3</b> 🎯. Cada tantas rondas aparece un <b>evento sorpresa</b>
+        (puntos dobles, tiro libre, apuestas…). Al final, ¡pódium y gloria eterna! 🏆
+      </p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
