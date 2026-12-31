@@ -347,7 +347,7 @@ io.on('connection', (socket) => {
     if (!room) return cb({ ok: false, error: 'No existe una sala con ese código. Verificá y probá de nuevo.' });
 
     // Reconexión por token (recupera el lugar si se cortó la conexión)
-    const existing = room.players.find(p => p.token === token && !p.connected);
+    const existing = room.players.find(p => p.token === token);
     if (existing) {
       const wasHost = existing.token === room.hostToken;
       existing.id = socket.id;
