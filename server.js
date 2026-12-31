@@ -28,7 +28,9 @@ const EVENTS = [
   { id: 'relampago', name: '⚡ Ronda Relámpago', desc: 'Solo 10 segundos. ¡Puntos dobles!', multiplier: 2, timeLimit: 10 },
   { id: 'tirolibre', name: '🎯 Tiro Libre', desc: 'Solo el exacto puntúa: +5. La cercanía no vale.', onlyExact: true, exactPoints: 5 },
   { id: 'todonada', name: '🎰 Todo o Nada', desc: 'Apostá: doblás tus puntos si ganás la ronda, o perdés 1 si apostás y fallás.', allowBet: true },
-  { id: 'estelar', name: '🌟 Ronda Estelar', desc: '¡Puntos triples! La ronda que define todo.', multiplier: 3 }
+  { id: 'estelar', name: '🌟 Ronda Estelar', desc: '¡Puntos triples! La ronda que define todo.', multiplier: 3 },
+  { id: 'generosa', name: '🎁 Ronda Generosa', desc: 'Todos los que respondan suman +1, además del exacto y el más cercano.', participationPoints: 1 },
+  { id: 'remontada', name: '🐢 Remontada', desc: 'El que va último duplica sus puntos en esta ronda. ¡A remontar!', lastBoost: true }
 ];
 
 const DEFAULT_SETTINGS = {
@@ -207,6 +209,11 @@ function restartGame(room) {
 //  Puntuación (corazón del juego)
 // ------------------------------------------------------------
 
+function lastPlaceIds(room) {
+  const min = Math.min(...room.players.map(p => p.score));
+  return new Set(room.players.filter(p => p.score === min).map(p => p.id));
+}
+
 function computeRoundScores(room) {
   const correct = Number(room.question.answer);
   const ev = room.event;
@@ -214,6 +221,11 @@ function computeRoundScores(room) {
   const onlyExact = !!(ev && ev.onlyExact);
   const exactPoints = (ev && ev.exactPoints) ? ev.exactPoints : 3;
   const allowBet = !!(ev && ev.allowBet);
+  const participation = (ev && ev.participationPoints) ? ev.participationPoints : 0;
+  const lastBoost = !!(ev && ev.lastBoost);
+
+  // Foto del puntaje previo (para la Remontada), antes de sumar nada
+  const lastIds = lastBoost ? lastPlaceIds(room) : new Set();
 
   const entries = room.players
     .filter(p => p.connected)
@@ -255,6 +267,28 @@ function computeRoundScores(room) {
       if (room.bets[p.id] && !pointsGiven[p.id]) {
         p.score -= 1;
         pointsGiven[p.id] = (pointsGiven[p.id] || 0) - 1;
+      }
+    }
+  }
+
+  // Ronda Generosa: todos los que respondieron suman el plus de participación
+  if (participation) {
+    for (const e of entries) {
+      e.player.score += participation;
+      pointsGiven[e.player.id] = (pointsGiven[e.player.id] || 0) + participation;
+    }
+  }
+
+  // Remontada: el/los que estaban últimos duplican lo ganado en esta ronda
+  if (lastBoost) {
+    for (const id of lastIds) {
+      const gained = pointsGiven[id] || 0;
+      if (gained > 0) {
+        const p = room.players.find(pp => pp.id === id);
+        if (p) {
+          p.score += gained;
+          pointsGiven[id] += gained;
+        }
       }
     }
   }
@@ -346,7 +380,9 @@ io.on('connection', (socket) => {
     const room = rooms.get(roomCode);
     if (!room) return cb({ ok: false, error: 'No existe una sala con ese código. Verificá y probá de nuevo.' });
 
-    // Reconexión por token (recupera el lugar si se cortó la conexión)
+    // Mismo token = misma persona (por ej. navegó de index.html a game.html).
+    // Retomamos su lugar aunque el servidor todavía no haya detectado el cierre
+    // de la conexión anterior (Socket.IO tarda unos segundos en notarlo).
     const existing = room.players.find(p => p.token === token);
     if (existing) {
       const wasHost = existing.token === room.hostToken;

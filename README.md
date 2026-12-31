@@ -20,6 +20,8 @@ eventos sorpresa y podio final. 🏆
    - 🎯 **Tiro Libre** → solo el exacto puntúa (+5).
    - 🎰 **Todo o Nada** → apostás y doblás si ganás, o perdés 1 si fallás.
    - 🌟 **Ronda Estelar** → puntos triples.
+   - 🎁 **Ronda Generosa** → todos los que respondan suman +1.
+   - 🐢 **Remontada** → el que va último duplica sus puntos esa ronda.
 6. Al final, **pódium** con medallas y confeti mental. 👑
 
 ### Dificultades
@@ -91,7 +93,7 @@ Te da una URL `https://xxxx.trycloudflare.com` para compartir mientras tu PC est
 
 ## 📝 Editar o agregar preguntas
 
-Todo el banco de preguntas está en **`questions.js`**. Cada pregunta tiene este formato:
+Todo el banco de preguntas está en **`questions.js`** (trae **150 preguntas**: 50 por dificultad). Cada pregunta tiene este formato:
 
 ```js
 { text: '¿Cuántas Copas Libertadores ganó Boca Juniors?', answer: 6, hint: 'Pista opcional' }

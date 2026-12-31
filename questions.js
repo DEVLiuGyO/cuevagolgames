@@ -1,5 +1,5 @@
 // ============================================================
-//  LaCuevaDelGol — Banco de preguntas
+//  LaCuevaDelGol — Banco de preguntas (150 preguntas)
 //  ------------------------------------------------------------
 //  Formato de cada pregunta:
 //    text   -> enunciado
@@ -14,7 +14,7 @@
 
 const QUESTIONS = {
   // ----------------------------------------------------------
-  // 🎒 AFICIONADO — fáciles y conocidas
+  // 🎒 AFICIONADO — fáciles y conocidas (50)
   // ----------------------------------------------------------
   aficionado: [
     { text: '¿Cuántos jugadores tiene un equipo de fútbol en la cancha?', answer: 11, hint: 'Contá los de un solo equipo' },
@@ -48,11 +48,29 @@ const QUESTIONS = {
     { text: '¿Cuántos Mundiales ganó una selección africana?', answer: 0, hint: 'Todavía no pasó' },
     { text: '¿Cuántos goles tiene Messi en Mundiales (tras Qatar 2022)?', answer: 13 },
     { text: '¿Cuántas estrellas tiene el escudo de Brasil por sus Mundiales?', answer: 5 },
-    { text: '¿Cuántos títulos de la Premier League ganó el Manchester United?', answer: 20, hint: 'Récord histórico del torneo' }
+    { text: '¿Cuántos títulos de la Premier League ganó el Manchester United?', answer: 20, hint: 'Récord histórico del torneo' },
+    { text: '¿Cuántos goles necesita un jugador para marcar un hat-trick?', answer: 3 },
+    { text: '¿Cuántos minutos dura el tiempo extra (alargue) de un partido eliminatorio?', answer: 30, hint: 'Dos tiempos de 15' },
+    { text: '¿Cuántos países distintos ganaron el Mundial de fútbol?', answer: 8 },
+    { text: '¿Cuántas Copas del Mundo ganaron las selecciones de Sudamérica en total?', answer: 10 },
+    { text: '¿Cuántas estrellas tiene el escudo de la selección de Argentina?', answer: 3 },
+    { text: '¿En qué año ganó España su único Mundial?', answer: 2010 },
+    { text: '¿En qué año ganó Francia su primer Mundial?', answer: 1998 },
+    { text: '¿En qué año ganó Brasil su primer Mundial?', answer: 1958 },
+    { text: '¿Cuántos títulos de la Premier League ganó el Arsenal?', answer: 13 },
+    { text: '¿Cuántos títulos de la Bundesliga ganó el Bayern Múnich?', answer: 33, hint: 'Récord del torneo' },
+    { text: '¿Cuántos títulos de la Serie A de Italia ganó el Inter de Milán?', answer: 20 },
+    { text: '¿Cuántos títulos de la Serie A de Italia ganó el Milan?', answer: 19 },
+    { text: '¿Cuántas ligas de Francia ganó el Paris Saint-Germain?', answer: 12 },
+    { text: '¿Cuántos títulos de la Liga de Portugal ganó el Benfica?', answer: 38 },
+    { text: '¿Cuántos títulos de la liga de Países Bajos ganó el Ajax?', answer: 36 },
+    { text: '¿Cuántos árbitros hay en la cancha en un partido (principal + asistentes)?', answer: 3 },
+    { text: '¿Cuántas sustituciones puede hacer un equipo por partido (reglamento actual)?', answer: 5, hint: 'Desde 2022' },
+    { text: '¿A cuántos metros del arco está el punto penal?', answer: 11, hint: 'En metros' }
   ],
 
   // ----------------------------------------------------------
-  // 🔥 PROFESIONAL — para fanáticos
+  // 🔥 PROFESIONAL — para fanáticos (50)
   // ----------------------------------------------------------
   profesional: [
     { text: '¿En qué año ganó Argentina su primer Mundial?', answer: 1978 },
@@ -86,11 +104,29 @@ const QUESTIONS = {
     { text: '¿Cuántas veces fue anfitrión Argentina de un Mundial (hasta 2024)?', answer: 1, hint: 'En 1978' },
     { text: '¿Cuántas veces organizó México un Mundial (hasta 2024)?', answer: 2, hint: '1970 y 1986' },
     { text: '¿Cuántos goles marcó Mario Kempes en el Mundial 1978?', answer: 6 },
-    { text: '¿Cuántas Champions League ganó el Borussia Dortmund?', answer: 1 }
+    { text: '¿Cuántas Champions League ganó el Borussia Dortmund?', answer: 1 },
+    { text: '¿Cuántos Balones de Oro ganó Messi de forma consecutiva (2009-2012)?', answer: 4 },
+    { text: '¿Cuántos goles marcó Messi en la final del Mundial 2022?', answer: 2 },
+    { text: '¿Cuántos goles marcó Kylian Mbappé en el Mundial 2022?', answer: 8, hint: 'Fue el goleador del torneo' },
+    { text: '¿Cuántos goles marcó Mbappé en la final del Mundial 2022?', answer: 3, hint: 'Hat-trick en la final' },
+    { text: '¿Cuántos goles marcó Messi en el Mundial 2022?', answer: 7 },
+    { text: '¿Cuántos Mundiales ganó Argentina jugando fuera de su país?', answer: 2, hint: 'México 1986 y Qatar 2022' },
+    { text: '¿En qué año ganó Alemania su primer Mundial?', answer: 1954 },
+    { text: '¿En qué año ganó Italia su primer Mundial?', answer: 1934 },
+    { text: '¿En qué año se jugó el primer Mundial con 32 selecciones?', answer: 1998, hint: 'En Francia' },
+    { text: '¿Cuántas Copas de Alemania (DFB-Pokal) ganó el Bayern Múnich?', answer: 20 },
+    { text: '¿Cuántas Copas del Rey ganó el Barcelona?', answer: 31, hint: 'Récord del torneo' },
+    { text: '¿Cuántas Copas del Rey ganó el Real Madrid?', answer: 20 },
+    { text: '¿Cuántas veces ganó el Real Madrid el Mundial de Clubes de la FIFA?', answer: 5 },
+    { text: '¿Cuántos goles marcó Cristiano Ronaldo en Mundiales?', answer: 8 },
+    { text: '¿Cuántos goles marcó Maradona en el Mundial 1986?', answer: 5 },
+    { text: '¿Cuántos goles marcó Pelé en Mundiales?', answer: 12 },
+    { text: '¿Cuántos goles marcó Ronaldo Nazário en Mundiales?', answer: 15, hint: 'Fue récord hasta 2006' },
+    { text: '¿Cuántos goles marcó Miroslav Klose en Mundiales?', answer: 16, hint: 'Es el máximo goleador histórico' }
   ],
 
   // ----------------------------------------------------------
-  // 👑 LEYENDA — solo para memoriosos
+  // 👑 LEYENDA — solo para memoriosos (50)
   // ----------------------------------------------------------
   leyenda: [
     { text: '¿Cuántas Copas Libertadores ganó Racing Club?', answer: 1, hint: 'En 1967' },
@@ -124,7 +160,25 @@ const QUESTIONS = {
     { text: '¿En qué año se fundó Independiente?', answer: 1905 },
     { text: '¿En qué año se fundó Racing Club?', answer: 1903 },
     { text: '¿Cuántos goles marcó Gabriel Batistuta con la selección argentina?', answer: 54 },
-    { text: '¿Cuántas Copas Intercontinentales ganó Estudiantes?', answer: 1, hint: 'En 1968' }
+    { text: '¿Cuántas Copas Intercontinentales ganó Estudiantes?', answer: 1, hint: 'En 1968' },
+    { text: '¿Cuántas Copas Libertadores ganó San Lorenzo?', answer: 1, hint: 'En 2014' },
+    { text: '¿Cuántas Copas Libertadores ganó Internacional de Porto Alegre?', answer: 2 },
+    { text: '¿Cuántas Copas Libertadores ganó Corinthians?', answer: 1, hint: 'En 2012' },
+    { text: '¿Cuántas Copas Libertadores ganó Vasco da Gama?', answer: 1, hint: 'En 1998' },
+    { text: '¿Cuántas Copas Libertadores ganó Fluminense?', answer: 1, hint: 'En 2023' },
+    { text: '¿Cuántas Copas Libertadores ganó Botafogo?', answer: 1, hint: 'En 2024' },
+    { text: '¿Cuántas Copas Libertadores ganaron los clubes argentinos en total?', answer: 25 },
+    { text: '¿Cuántas Copas Libertadores ganaron los clubes brasileños en total?', answer: 24 },
+    { text: '¿Cuántos clubes argentinos distintos ganaron la Copa Libertadores?', answer: 8 },
+    { text: '¿Cuántos clubes brasileños distintos ganaron la Copa Libertadores?', answer: 12 },
+    { text: '¿Cuántas Copas Intercontinentales ganó Peñarol?', answer: 3 },
+    { text: '¿Cuántas Copas Intercontinentales ganó el Milan?', answer: 3 },
+    { text: '¿Cuántos paneles tiene el balón de fútbol clásico?', answer: 32, hint: 'El diseño tipo Tango' },
+    { text: '¿Cuántos metros mide de ancho un arco reglamentario?', answer: 7.32, hint: 'En metros, con decimal' },
+    { text: '¿Cuántos metros mide de alto un arco reglamentario (el travesaño)?', answer: 2.44, hint: 'En metros, con decimal' },
+    { text: '¿Cuántos metros mide de largo un campo de fútbol como máximo?', answer: 120, hint: 'En metros' },
+    { text: '¿En qué año se jugó el primer Mundial de Clubes de la FIFA?', answer: 2000 },
+    { text: '¿Cuántos jugadores convocó cada selección al Mundial 2022?', answer: 26, hint: 'El plantel completo' }
   ]
 };
 

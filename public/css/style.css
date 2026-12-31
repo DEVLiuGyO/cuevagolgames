@@ -481,3 +481,35 @@ h3 { font-size: 1.05rem; margin-bottom: 10px; }
   .players-grid { grid-template-columns: 1fr 1fr; }
   .podium { gap: 8px; }
 }
+
+/* ---------- Confeti de celebración ---------- */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.95;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(108vh) rotate(720deg);
+    opacity: 0.5;
+  }
+}
+
+/* Pulso del campeón */
+#champion > div:first-child {
+  display: inline-block;
+  animation: crown-bounce 1.2s ease infinite;
+}
+
+@keyframes crown-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

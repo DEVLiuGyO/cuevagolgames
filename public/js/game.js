@@ -41,6 +41,21 @@ function tone(freq, dur, type, vol, when) {
 function beepReveal() { tone(660, 0.18, 'triangle'); tone(880, 0.22, 'triangle', 0.1, 0.12); }
 function beepWin() { tone(523, 0.16, 'triangle'); tone(659, 0.16, 'triangle', 0.12, 0.15); tone(784, 0.3, 'triangle', 0.13, 0.3); }
 
+function confetti(count) {
+  const colors = ['#ffc93c', '#12a04a', '#e0343c', '#2563eb', '#ffffff', '#ff8c00'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = (Math.random() * 0.5) + 's';
+    el.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    el.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+}
+
 function showView(id, show) {
   $(id).classList.toggle('hidden', !show);
 }
@@ -74,9 +89,15 @@ function render(state) {
   renderScoreboard(state);
   const s = state.state;
 
-  // transiciones (sonidos)
-  if (s === 'reveal' && lastState === 'playing') beepReveal();
-  if (s === 'finished' && lastState === 'reveal') beepWin();
+  // transiciones (sonidos y confeti)
+  if (s === 'reveal' && lastState === 'playing') {
+    beepReveal();
+    if (state.results && state.results.sorted && state.results.sorted.some(e => e.exact)) confetti(70);
+  }
+  if (s === 'finished' && lastState === 'reveal') {
+    beepWin();
+    confetti(160);
+  }
   lastState = s;
 
   // temporizador
